@@ -1,0 +1,21 @@
+services:
+  geo-mapper:
+    build: .
+    image: geo-mapper:latest
+    container_name: geo-mapper
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      PIHOLE_URL: ${PIHOLE_URL:-http://192.168.1.100}
+      PIHOLE_PASSWORD: ${PIHOLE_PASSWORD:?set in .env}
+      UNBOUND_HOST: ${UNBOUND_HOST:-192.168.1.100}
+      UNBOUND_PORT: ${UNBOUND_PORT:-5335}
+      POLL_INTERVAL: ${POLL_INTERVAL:-60}
+      RESOLVE_TTL_DAYS: ${RESOLVE_TTL_DAYS:-7}
+      LISTEN_PORT: ${LISTEN_PORT:-8088}
+      HOME_LAT: 0
+      HOME_LON: 0
+    volumes:
+      - ./data:/data
+    mem_limit: 256m
